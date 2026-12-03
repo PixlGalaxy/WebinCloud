@@ -29,11 +29,11 @@
     "d3-zoom": "^3.0.1",
     "docx-preview": "^0.4.1",
     "iso-3166-1": "^2.1.1",
-    "lucide-react": "^1.79.0",
+    "lucide-react": "^1.81.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
-    "react-router-dom": "^7.18.6",
+    "react-router-dom": "^7.18.7",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2",
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
@@ -42,12 +42,12 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/d3-geo": "^3.1.1",
-    "@types/d3-selection": "^3.0.12",
+    "@types/d3-selection": "^3.0.13",
     "@types/d3-shape": "^3.2.0",
     "@types/d3-transition": "^3.0.9",
     "@types/d3-zoom": "^3.0.9",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.2.18",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.7",
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^6.3.0",
@@ -60,6 +60,6 @@
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.3.8"
+    "vite": "^8.4.0"
   }
 }
