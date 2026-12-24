@@ -32,6 +32,7 @@ const App = () => (
               <TransferProvider>
                 <ClipboardProvider>
                 <UploadProvider>
+                {/* nginx.conf serves index.html only on these paths: a new top-level route must be added there too, or it answers 404. */}
                 <Routes>
                   <Route path="/login" element={<LoginPage />} />
                   {/* Anonymous: reachable by anyone holding the link. */}

@@ -102,7 +102,8 @@ export function createApp(db: Db, config: EnvConfig): App {
   app.disable('x-powered-by');
   // For the bundled nginx, ahead of the ban check below so it can always get an answer.
   // gate: may this address have pages and assets (auth_request: 204 yes, 403 no)?
-  // miss: a static file or odd root path did not exist; counts toward the scanner block.
+  // miss: the path is neither a page of the app nor a file that exists (a missing
+  // asset, an odd root path, any other made-up path); counts toward the scanner block.
   // Reachable from outside too, which is harmless: both only ever concern the caller's own address.
   app.get('/api/internal/gate', (req, res) => {
     res.status(blocked(req.ip) ? 403 : 204).end();

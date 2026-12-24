@@ -17,9 +17,11 @@ const MAX_TRACKED = 50_000;
  * were a file. An address that makes MAX_MISSES such requests within WINDOW_MS
  * gets nothing at all for BLOCK_MS: pages, assets, API and upload sockets.
  *
- * Only misses no page of the app ever makes count: routes that do not exist,
- * missing static files, odd paths at the root and unknown share links. A file,
- * thumbnail or folder a page asks for and does not find never counts.
+ * Only misses no page of the app ever makes count: paths outside the SPA's
+ * pages that are not files of the build either (nginx serves index.html only on
+ * the app's own routes, see nginx.conf), odd paths at the root, API routes that
+ * do not exist and unknown share links. A file, thumbnail or folder a page asks
+ * for and does not find never counts.
  *
  * Private and loopback addresses are never blocked: behind a reverse proxy
  * whose trust is not set, every request seems to come from the proxy's private

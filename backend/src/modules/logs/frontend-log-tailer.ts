@@ -2,10 +2,13 @@ import { existsSync, statSync, openSync, readSync, closeSync } from 'fs';
 import { logBuffer } from '../../log-buffer.js';
 
 // Mirrors nginx.conf's `webincloud` log_format:
-// $time_iso8601 $status $request_method $request_uri ${body_bytes_sent}b ${request_time}s "..."
+// $time_iso8601 $remote_addr $status $request_method $request_uri ${body_bytes_sent}b ${request_time}s "<agent>" xff="<X-Forwarded-For>"
+// nginx escapes quotes and backslashes in variables (\x22, \x5C), so a quoted
+// field never holds a bare quote. The address and xff= are optional, so lines
+// written in the older format (before both were added) still parse.
 const LOG_PATH = '/tmp/nginx-access.log';
 const POLL_MS = 1000;
-const LINE_RE = /^(\S+) (\d{3}) (\S+) (\S+) \d+b ([\d.]+)s/;
+const LINE_RE = /^(\S+) (?:(\S+) )?(\d{3}) (\S+) (\S+) \d+b ([\d.]+)s(?: "[^"]*")?(?: xff="([^"]*)")?/;
 
 let offset: number | null = null;
 
@@ -40,14 +43,17 @@ function poll(): void {
       if (!line) continue;
       const match = LINE_RE.exec(line);
       if (!match) continue;
-      const [, time, status, method, uri, requestTime] = match;
+      const [, time, ip, status, method, uri, requestTime, xff] = match;
       const code = Number(status);
       const ms = (Number(requestTime) * 1000).toFixed(1);
+      // xff is whatever the client or an outer proxy sent: labelled apart from
+      // the connection's address, so it is never mistaken for it.
+      const from = `${ip ? ` ip=${ip}` : ''}${xff && xff !== '-' ? ` xff=${xff}` : ''}`;
       logBuffer.push({
         time,
         channel: 'FRONTEND',
         level: code >= 500 ? 'ERROR' : code >= 400 ? 'WARN' : 'INFO',
-        message: `${method} ${uri} ${status} ${ms}ms`,
+        message: `${method} ${uri} ${status} ${ms}ms${from}`,
       });
     }
   } finally {
